@@ -144,6 +144,15 @@ h1 {
   color: var(--muted);
 }
 .bio span { display: block; text-wrap: balance; }
+/* Paraguay flag from flag-icons (MIT, see assets/flags/LICENSE); text height, replaces the emoji. */
+.flag {
+  display: inline-block;
+  width: auto;
+  height: 1em;
+  vertical-align: -0.125em;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .08);
+}
 
 /* Buttons */
 .links,
@@ -332,7 +341,7 @@ footer {
          width="112" height="112" alt="Isaias Cáceres">
     <h1>Isaias Cáceres</h1>
     <p class="bio">
-      <span>Industrial Engineer &amp; Data Scientist 🇵🇾</span>
+      <span>Industrial Engineer &amp; Data Scientist <img class="flag" src="assets/flags/py.svg" alt="Paraguay" width="20" height="15"></span>
       <span>Building with AI agents on Orca</span>
       <span>Question the default. Engineer the alternative.</span>
     </p>
