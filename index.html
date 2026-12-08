@@ -291,6 +291,75 @@ h1 {
   text-underline-offset: 2px;
 }
 
+/* Crew cards: pixel-art thumbnails at 1 native pixel per CSS px (1x/2x/3x files),
+   so every device pixel ratio gets an integer scale. No WebGL here: the 3D viewer lives at /cartas/. */
+.crew { margin-top: 40px; }
+.crew h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+.crew-row {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  margin: 0 -20px;
+  padding: 6px 20px 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 20px;
+  scrollbar-width: thin;
+}
+.crew-row li {
+  flex: none;
+  scroll-snap-align: start;
+}
+.crew-card {
+  position: relative;
+  display: block;
+  width: 160px;
+  height: 224px;
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / .22));
+  transition: transform .15s ease;
+}
+.crew-card img {
+  display: block;
+  width: 160px;
+  height: 224px;
+  image-rendering: pixelated;
+}
+/* Soft foil sheen, clipped to the card's stepped pixel corners. */
+.crew-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(6px 0, 154px 0, 154px 2px, 156px 2px, 156px 4px, 158px 4px, 158px 6px, 160px 6px,
+    160px 218px, 158px 218px, 158px 220px, 156px 220px, 156px 222px, 154px 222px, 154px 224px,
+    6px 224px, 6px 222px, 4px 222px, 4px 220px, 2px 220px, 2px 218px, 0 218px,
+    0 6px, 2px 6px, 2px 4px, 4px 4px, 4px 2px, 6px 2px);
+  background: linear-gradient(115deg,
+    transparent 20%, #FF2BD6 34%, #C9A7FF 42%, #2DE2E6 50%, #7B2FF7 58%, transparent 72%);
+  background-size: 300% 300%;
+  background-position: 100% 50%;
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, background-position .6s ease;
+}
+.crew-card:hover,
+.crew-card:focus-visible { transform: translateY(-4px); }
+.crew-card:hover::after,
+.crew-card:focus-visible::after,
+.crew-card:active::after {
+  opacity: .75;
+  background-position: 0% 50%;
+}
+.crew-cta { margin-top: 4px; }
+.crew-cta .label { margin-left: 0; }
+
 footer {
   margin-top: 32px;
   font-size: 13px;
@@ -309,6 +378,13 @@ footer {
     margin-top: -64px;
   }
   h1 { font-size: 32px; }
+  /* Wide screens: keep the crew row inside the column instead of bleeding to the edges. */
+  .crew-row {
+    margin: 0;
+    padding: 6px 0 14px;
+    scroll-padding-inline: 0;
+  }
+  .crew-cta { margin-top: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -318,6 +394,13 @@ footer {
   }
   .btn:active,
   .card:has(.card-link:active) { transform: none; }
+  /* Foil still shows, but without movement. */
+  .crew-card:hover,
+  .crew-card:focus-visible { transform: none; }
+  .crew-card::after,
+  .crew-card:hover::after,
+  .crew-card:focus-visible::after,
+  .crew-card:active::after { background-position: 50% 50%; }
 }
 </style>
 </head>
@@ -400,6 +483,22 @@ footer {
       </li>
     </ul>
   </nav>
+
+  <section class="crew" aria-labelledby="crew-title">
+    <h2 id="crew-title">My crew</h2>
+    <ul class="crew-row">
+      <li><a class="crew-card" href="cartas/#isa"><img src="assets/crew/isa-1x.webp" srcset="assets/crew/isa-1x.webp 1x, assets/crew/isa-2x.webp 2x, assets/crew/isa-3x.webp 3x" width="160" height="224" loading="lazy" decoding="async" alt="Isa, #000, Leader. Open in the 3D viewer"></a></li>
+      <li><a class="crew-card" href="cartas/#punky"><img src="assets/crew/punky-1x.webp" srcset="assets/crew/punky-1x.webp 1x, assets/crew/punky-2x.webp 2x, assets/crew/punky-3x.webp 3x" width="160" height="224" loading="lazy" decoding="async" alt="Punky, #001, PC operator. Open in the 3D viewer"></a></li>
+      <li><a class="crew-card" href="cartas/#rohan"><img src="assets/crew/rohan-1x.webp" srcset="assets/crew/rohan-1x.webp 1x, assets/crew/rohan-2x.webp 2x, assets/crew/rohan-3x.webp 3x" width="160" height="224" loading="lazy" decoding="async" alt="Rohan, #002, Art director. Open in the 3D viewer"></a></li>
+      <li><a class="crew-card" href="cartas/#volo"><img src="assets/crew/volo-1x.webp" srcset="assets/crew/volo-1x.webp 1x, assets/crew/volo-2x.webp 2x, assets/crew/volo-3x.webp 3x" width="160" height="224" loading="lazy" decoding="async" alt="Volo, #003, Social media. Open in the 3D viewer"></a></li>
+      <li><a class="crew-card" href="cartas/#wall-e"><img src="assets/crew/wall-e-1x.webp" srcset="assets/crew/wall-e-1x.webp 1x, assets/crew/wall-e-2x.webp 2x, assets/crew/wall-e-3x.webp 3x" width="160" height="224" loading="lazy" decoding="async" alt="WALL-E, #004, Cleanup. Open in the 3D viewer"></a></li>
+      <li><a class="crew-card" href="cartas/#alfred"><img src="assets/crew/alfred-1x.webp" srcset="assets/crew/alfred-1x.webp 1x, assets/crew/alfred-2x.webp 2x, assets/crew/alfred-3x.webp 3x" width="160" height="224" loading="lazy" decoding="async" alt="Alfred, #005, Butler. Open in the 3D viewer"></a></li>
+    </ul>
+    <a class="btn crew-cta" href="cartas/">
+      <span class="label"><span class="name">See the cards in 3D</span><span class="handle">tilt your phone</span></span>
+      <svg class="chevron" aria-hidden="true" focusable="false"><use href="#chevron"/></svg>
+    </a>
+  </section>
 
   <section class="plugins" aria-labelledby="plugins-title">
     <h2 id="plugins-title">My Orca plugins</h2>
