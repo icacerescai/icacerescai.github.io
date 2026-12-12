@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De la foto de un ticket a Excel: SIRVE</title>
+<meta name="description" content="El texto para copiar y los pasos. Sumá la columna y compará con el papel.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1216" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://icaceresc.github.io/recursos/ticket-excel/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="De la foto de un ticket a Excel: SIRVE">
+<meta property="og:description" content="El texto para copiar y los pasos. Sumá la columna y compará con el papel.">
+<meta property="og:url" content="https://icaceresc.github.io/recursos/ticket-excel/">
+<meta property="og:image" content="https://icaceresc.github.io/recursos/ticket-excel/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="De la foto de un ticket a Excel">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../recursos.css">
+</head>
+<body>
+<main class="column">
+  <a class="volver" href="../">← Más recursos</a>
+  <h1>De la foto de un ticket a Excel</h1>
+  <p><b class="sello">SIRVE</b>, si sacás bien la foto y sumás la columna.</p>
+
+  <h2>El texto para copiar</h2>
+  <p class="linea" id="ep1-pedido">Pasame este ticket a una tabla para Excel, con producto, cantidad y total de cada línea. Respondé solo con el CSV, separado por punto y coma, con encabezado. Los importes sin puntos ni símbolo.</p>
+  <button class="copiar" type="button" data-copiar="ep1-pedido">Copiar</button>
+
+  <h2>Los pasos</h2>
+  <ol>
+    <li>Tapá tu nombre, cédula y tarjeta.</li>
+    <li>Sacá la foto nítida, derecha y con buena luz.</li>
+    <li>Tocá <b>Copiar</b>, abrí ChatGPT, Claude o Gemini, adjuntá la foto y pegá el texto.</li>
+    <li>En la computadora, abrí esa misma conversación con tu cuenta, copiá la respuesta y pegala en la celda A1 de Excel. Marcá la columna A, andá a <b>Datos → Texto en columnas → Delimitados → Siguiente</b>, dejá solo <b>Punto y coma</b> y tocá <b>Finalizar</b>.</li>
+    <li>En E1 escribí <code>=SUMA(C:C)</code> y comparalo con el total del ticket. Si no coincide, mirá línea por línea contra el papel.</li>
+  </ol>
+
+  <h2>Qué pasó</h2>
+  <p>3 tickets reales de súper, 66 productos.</p>
+  <table>
+    <thead><tr><th scope="col">IA y modelo probado</th><th scope="col">Veces que probé</th><th scope="col">Montos mal leídos</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><b>Claude</b><span class="modelo">Claude Sonnet 5.5</span></th><td>2</td><td>0</td></tr>
+      <tr><th scope="row"><b>Gemini</b><span class="modelo">Gemini 4 Carbon</span></th><td>1</td><td>0</td></tr>
+      <tr><th scope="row"><b>ChatGPT</b><span class="modelo">GPT-6.1 Terra</span></th><td>2</td><td>1 *</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">* El mismo las dos veces, en la foto menos clara: leyó 2.880 donde decía 2.888.</p>
+
+  <h2>Los límites</h2>
+  <ul>
+    <li>La suma detecta montos mal leídos, <b>no cantidades</b>. Los tres modelos leyeron mal algún peso en kilos (por ejemplo, 1,525 por 1,625). Si te importan, miralos contra el papel.</li>
+    <li>No alcanza con pedirle a la IA que se revise sola. ChatGPT (GPT-6.1 Terra), en 3 intentos, una vez corrigió, una avisó y una no dijo nada.</li>
+    <li>Son pocos tickets, probados desde la PC y no en las apps.</li>
+  </ul>
+  <footer><a href="../../">icaceresc.github.io</a> · Sin registro y sin rastreo
+    <p>Proyecto independiente, sin relación con OpenAI, Anthropic ni Google.</p></footer>
+</main>
+<script src="../copiar.js"></script>
+</body>
+</html>
