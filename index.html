@@ -117,6 +117,7 @@ a { color: inherit; }
 
 /* The link page: one narrow column at any width. */
 .profile,
+.featured,
 .social,
 .about { max-width: 440px; margin-inline: auto; }
 
@@ -237,6 +238,33 @@ h1 {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* The first button: Isa's own app. */
+.featured { margin-top: 18px; }
+.featured .btn {
+  min-height: 76px;
+  padding: 10px 16px 10px 14px;
+  border: 2px solid var(--accent);
+}
+.featured img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+.featured .label { display: block; margin-left: 12px; }
+.featured .name { font-size: 18px; font-weight: 700; }
+.featured .handle { display: block; text-wrap: balance; }
+.new {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  vertical-align: 2px;
+}
+.featured + .social { margin-top: 10px; }
 
 /* Smallest phones: room for the longest name in half a row. */
 @media (max-width: 359.98px) {
@@ -410,6 +438,17 @@ footer {
     <p class="at">@icacerescai</p>
     <p class="intro">AI enthusiast. I work and build with AI agents. Also in love with music, movies and video games.</p>
   </section>
+
+  <div class="featured">
+    <a class="btn" href="https://github.com/icacerescai/handburned" target="_blank" rel="noopener" aria-label="Handburned, new. Burn your music CDs. Free, for Windows. (opens in a new tab)">
+      <picture>
+        <source srcset="assets/handburned/simbolo-oscuro.svg" media="(prefers-color-scheme: dark)">
+        <img src="assets/handburned/simbolo-claro.svg" width="48" height="48" alt="">
+      </picture>
+      <span class="label"><span class="name">Handburned</span><span class="new">New</span><span class="handle"><span class="keep">Burn your music CDs.</span> <span class="keep">Free, for Windows.</span></span></span>
+      <svg class="chevron" aria-hidden="true" focusable="false"><use href="#chevron"/></svg>
+    </a>
+  </div>
 
   <nav class="social" aria-label="Social profiles">
     <ul>
