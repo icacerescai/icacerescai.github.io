@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isaias Cáceres</title>
-<meta name="description" content="Isaias Cáceres, AI enthusiast. I work and build with AI agents. Industrial Engineer (M.Eng.), Junior Data Scientist. Links to X, Instagram, TikTok, YouTube, Threads, GitHub and LinkedIn.">
+<meta name="description" content="Isaias Cáceres makes Shelfworn: turn your music files into a collection of CDs. Your files stay on your PC.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1216" media="(prefers-color-scheme: dark)">
@@ -15,7 +15,7 @@
 
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Isaias Cáceres">
-<meta property="og:description" content="AI enthusiast. I work and build with AI agents. Industrial Engineer (M.Eng.), Junior Data Scientist.">
+<meta property="og:description" content="Shelfworn turns your music files into a collection of CDs. Your files stay on your PC.">
 <meta property="og:url" content="https://icacerescai.github.io/">
 <meta property="og:image" content="https://icacerescai.github.io/assets/og-1200x630.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@icacerescai">
 <meta name="twitter:title" content="Isaias Cáceres">
-<meta name="twitter:description" content="AI enthusiast. I work and build with AI agents. Industrial Engineer (M.Eng.), Junior Data Scientist.">
+<meta name="twitter:description" content="Shelfworn turns your music files into a collection of CDs. Your files stay on your PC.">
 <meta name="twitter:image" content="https://icacerescai.github.io/assets/og-1200x630.jpg">
 <meta name="twitter:image:alt" content="Isaias Cáceres">
 
@@ -84,6 +84,8 @@ a { color: inherit; }
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+.skip-link { position: absolute; z-index: 10; left: 12px; top: 12px; padding: 10px 14px; background: var(--surface); color: var(--text); border: 2px solid var(--accent); border-radius: 8px; transform: translateY(-160%); }
+.skip-link:focus-visible { transform: none; }
 
 /* Header */
 .cover {
@@ -193,7 +195,7 @@ h1 {
   background: var(--surface);
   color: var(--text);
   text-decoration: none;
-  transition: border-color .15s ease, background-color .15s ease, transform .1s ease;
+  transition: transform .1s ease;
 }
 .btn:hover,
 .btn:focus-visible {
@@ -265,6 +267,13 @@ h1 {
   vertical-align: 2px;
 }
 .featured + .social { margin-top: 10px; }
+.featured .shelf-mark { width: 48px; height: 48px; flex: none; }
+.featured .launch-actions { display: flex; gap: 10px; margin: 10px 0; }
+.featured .launch-actions a { flex: 1; justify-content: center; min-height: 48px; padding: 8px; text-align: center; border-width: 1px; }
+.featured .launch-help { margin: 0 0 10px; text-align: center; font-size: 14px; }
+.featured .handburned { margin-top: 10px; }
+@media (max-width: 359.98px) { .featured .launch-actions { flex-direction: column; } }
+
 
 /* Smallest phones: room for the longest name in half a row. */
 @media (max-width: 359.98px) {
@@ -298,7 +307,7 @@ h1 {
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
-  transition: border-color .15s ease, background-color .15s ease, transform .1s ease;
+  transition: transform .1s ease;
 }
 .card:hover,
 .card:focus-within {
@@ -417,6 +426,7 @@ footer {
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="chevron" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></symbol>
@@ -429,23 +439,30 @@ footer {
        width="800" height="400" alt="" fetchpriority="high">
 </header>
 
-<main class="column">
+<main id="main" class="column">
   <section class="profile">
     <img class="avatar" src="assets/avatar-256.webp"
          srcset="assets/avatar-256.webp 1x, assets/avatar-512.webp 2x"
          width="104" height="104" alt="Isaias Cáceres">
     <h1>Isaias Cáceres</h1>
     <p class="at">@icacerescai</p>
-    <p class="intro">AI enthusiast. I work and build with AI agents. Also in love with music, movies and video games.</p>
+    <p class="intro">I make software with AI. I love music, movies and video games.</p>
   </section>
 
   <div class="featured">
-    <a class="btn" href="https://github.com/icacerescai/handburned" target="_blank" rel="noopener" aria-label="Handburned, new. Burn your music CDs. Free, for Windows. (opens in a new tab)">
-      <picture>
-        <source srcset="assets/handburned/simbolo-oscuro.svg" media="(prefers-color-scheme: dark)">
-        <img src="assets/handburned/simbolo-claro.svg" width="48" height="48" alt="">
-      </picture>
-      <span class="label"><span class="name">Handburned</span><span class="new">New</span><span class="handle"><span class="keep">Burn your music CDs.</span> <span class="keep">Free, for Windows.</span></span></span>
+    <a class="btn" href="https://shelfworn.dev/" target="_blank" rel="noopener" aria-label="Shelfworn: turn your music files into a collection of CDs. Your files stay on your PC. Opens in a new tab.">
+      <svg class="shelf-mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><rect width="256" height="256" rx="48" fill="#15111A"/><g transform="translate(24.44 26.44) scale(.8)"><path fill="#E0568F" d="M47.39 83.04L41.78 37.38C41.44 34.6 43.36 32.15 46.14 31.81L226.78 9.63C229.56 9.29 232.01 11.2 232.35 13.98L237.96 59.64C238.3 62.42 236.39 64.87 233.61 65.21L52.96 87.39C50.18 87.73 47.73 85.82 47.39 83.04Z"/><g fill="#F5EBDD"><rect x="16" y="96" width="88" height="40" rx="5"/><rect x="24" y="144" width="208" height="32" rx="5"/><rect x="152" y="184" width="88" height="40" rx="5"/><rect x="16" y="232" width="192" height="16" rx="4"/></g></g></svg>
+      <span class="label"><span class="name">Shelfworn</span><span class="handle">Turn your music files into a collection of CDs. Your files stay on your PC.</span></span>
+      <svg class="chevron" aria-hidden="true" focusable="false"><use href="#chevron"/></svg>
+    </a>
+    <div class="launch-actions">
+      <a class="btn" href="https://shelfworn.dev/" target="_blank" rel="noopener" aria-label="Try the demo, opens in a new tab">Try the demo</a>
+      <a class="btn" href="https://github.com/icacerescai/shelfworn/releases/latest/download/Shelfworn-Setup.exe" target="_blank" rel="noopener" aria-label="Download for Windows, opens in a new tab">Download for Windows</a>
+    </div>
+    <p class="launch-help"><a href="https://github.com/icacerescai/shelfworn">Code and help</a> · <a href="https://github.com/icacerescai/shelfworn/issues">Report a problem</a></p>
+    <a class="btn handburned" href="https://github.com/icacerescai/handburned" target="_blank" rel="noopener" aria-label="Handburned: burn your music CDs, free for Windows. Opens in a new tab.">
+      <picture><source srcset="assets/handburned/simbolo-oscuro.svg" media="(prefers-color-scheme: dark)"><img src="assets/handburned/simbolo-claro.svg" width="48" height="48" alt=""></picture>
+      <span class="label"><span class="name">Handburned</span><span class="handle">Burn your music CDs. Free, for Windows.</span></span>
       <svg class="chevron" aria-hidden="true" focusable="false"><use href="#chevron"/></svg>
     </a>
   </div>
@@ -538,6 +555,14 @@ footer {
         <svg class="chevron" aria-hidden="true" focusable="false"><use href="#chevron"/></svg>
       </li>
     </ul>
+  </section>
+
+  <section class="about" aria-label="Data projects">
+    <p><a href="https://github.com/icacerescai/hybrid-demand-forecasting">Hybrid demand forecasting</a> · <a href="https://github.com/icacerescai/transactional-demand-models">Transactional demand models</a></p>
+  </section>
+
+  <section class="about" aria-label="Support">
+    <p>If you would like to <a href="https://github.com/sponsors/icacerescai">support my work</a>, thank you.</p>
   </section>
 
   <section class="crew" aria-labelledby="crew-title">
