@@ -268,8 +268,8 @@ h1 {
 }
 .featured + .social { margin-top: 10px; }
 .featured .shelf-mark { width: 48px; height: 48px; flex: none; }
-.featured .launch-actions { display: flex; gap: 10px; margin: 10px 0; }
-.featured .launch-actions a { flex: 1; justify-content: center; min-height: 48px; padding: 8px; text-align: center; border-width: 1px; }
+.featured .launch-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.featured .launch-actions a { flex: 1 1 40%; justify-content: center; min-height: 48px; padding: 8px; text-align: center; border-width: 1px; }
 .featured .launch-help { margin: 0 0 10px; text-align: center; font-size: 14px; }
 .featured .handburned { margin-top: 10px; }
 @media (max-width: 479.98px) { .featured .launch-actions { flex-direction: column; } }
@@ -457,7 +457,9 @@ footer {
     </a>
     <div class="launch-actions">
       <a class="btn" href="https://shelfworn.dev/" target="_blank" rel="noopener" aria-label="Visit the website, opens in a new tab">Visit the website</a>
+      <a class="btn" href="https://shelfworn.dev/discord" target="_blank" rel="noopener" aria-label="Join the Discord, opens in a new tab">Join the Discord</a>
       <a class="btn" href="https://github.com/icacerescai/shelfworn/releases/latest/download/Shelfworn-Setup.exe" target="_blank" rel="noopener" aria-label="Download for Windows, opens in a new tab">Download for Windows</a>
+      <a class="btn" href="https://github.com/icacerescai/shelfworn/releases/latest/download/Shelfworn-Portable.exe" target="_blank" rel="noopener" aria-label="Portable for Windows, opens in a new tab">Portable for Windows</a>
       <a class="btn" href="https://github.com/icacerescai/shelfworn/releases/latest/download/Shelfworn-Android.apk" target="_blank" rel="noopener" aria-label="Download for Android, opens in a new tab">Download for Android</a>
     </div>
     <p class="launch-help"><a href="https://github.com/icacerescai/shelfworn">Code and help</a> · <a href="https://github.com/icacerescai/shelfworn/issues">Report a problem</a></p>
@@ -519,7 +521,7 @@ footer {
   <section class="about" aria-labelledby="about-title">
     <h2 id="about-title">What I do</h2>
     <p><span class="keep">Industrial Engineer (M.Eng.) ·</span> <span class="keep">Junior Data Scientist <img class="flag" src="assets/flags/py.svg" alt="Paraguay" width="20" height="15"></span></p>
-    <p>Python, SQL, forecasting · Building Orca plugins</p>
+    <p>Python, SQL, forecasting · Building Shelfworn</p>
   </section>
 
   <section class="plugins" aria-labelledby="plugins-title">
